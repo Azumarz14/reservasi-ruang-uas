@@ -5,7 +5,7 @@ Proyek UAS Komputasi Awan — aplikasi web fullstack berbasis kontainer dengan l
 ## Identitas Kelompok
 | Nama | NIM | Peran |
 |------|-----|-------|
-| Azuma | 101012330377 | Backend & API | Frontend & Nginx | Docker Compose, Volume & Network | CI/CD Jenkins & k6 |
+| Azuma | 101012330377 | Backend & API, Frontend & Nginx, Docker Compose, Volume & Network, CI/CD Jenkins & k6 |
 
 **Topik:** 3 — Reservasi Ruang Rapat & Studio (volume: `room-reservation-data`)
 
