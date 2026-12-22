@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservasi Ruang Rapat & Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Reservasi Ruang Rapat &amp; Studio</h1>
+  <div class="served">Dilayani kontainer: <code id="handled">-</code></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 id="formTitle">Buat Reservasi</h2>
+    <form id="form">
+      <input type="hidden" id="editId">
+      <label>Ruangan <select id="room_id" required></select></label>
+      <label>Nama Peminjam <input id="borrower" required></label>
+      <label>NIM <input id="nim" required></label>
+      <label>Keperluan <input id="purpose"></label>
+      <label>Tanggal <input type="date" id="date" required></label>
+      <label>Mulai <input type="time" id="start_time" required></label>
+      <label>Selesai <input type="time" id="end_time" required></label>
+      <div class="actions">
+        <button type="submit" id="submitBtn">Simpan</button>
+        <button type="button" id="cancelEdit" class="ghost" hidden>Batal Edit</button>
+      </div>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <div class="bar">
+      <h2>Daftar Reservasi</h2>
+      <label class="inline">Filter tanggal <input type="date" id="fDate"></label>
+      <button class="ghost" id="reload">Muat ulang</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Ruangan</th><th>Peminjam</th><th>Tanggal</th><th>Waktu</th><th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
