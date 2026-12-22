@@ -1,0 +1,42 @@
+name: reservasi-ruang
+
+services:
+  backend:
+    build: .
+    environment:
+      DB_PATH: /data/reservations.db
+    volumes:
+      - room-reservation-data:/data
+    networks:
+      - app-net
+    expose:
+      - "5000"          # hanya internal, TIDAK di-publish ke host
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+
+networks:
+  app-net:
+    name: app-net
+    driver: bridge
+
+volumes:
+  room-reservation-data:
+    name: room-reservation-data
