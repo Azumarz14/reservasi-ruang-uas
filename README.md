@@ -72,3 +72,4 @@ Push ke branch utama -> webhook GitHub -> Jenkins: Checkout SCM -> Syntax & Inte
 backend/ (app.py, requirements.txt, test_app.py)  frontend/ (index.html, style.css, app.js)
 nginx.conf  Dockerfile  docker-compose.yml  Jenkinsfile  tests/stress_test.js
 ```
+
